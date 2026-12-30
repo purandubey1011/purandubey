@@ -70,17 +70,6 @@ function pharmacyCard() {
     ['Billing', 'Stock', 'Customer credit', 'Supplier dues', 'Profit and loss'].forEach((t, i) => { type(g, 72, 800, 'condensed'); g.fillText(t, w * .42, 92 + i * 122); g.fillRect(w * .42, 150 + i * 122, w * .5, i < 4 ? 3 : 0); });
   });
 }
-function filmCard() {
-  return canvasTex(1200, 675, (g, w, h) => {
-    const s = g.createLinearGradient(0, 0, 0, h); s.addColorStop(0, '#5a1710'); s.addColorStop(.42, '#d9531e'); s.addColorStop(.66, '#ffb347'); g.fillStyle = s; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#ffe9b0'; g.beginPath(); g.arc(w * .66, h * .5, 170, 0, 7); g.fill();
-    const o = g.createLinearGradient(0, h * .64, 0, h); o.addColorStop(0, '#b3401c'); o.addColorStop(1, '#2a0d12'); g.fillStyle = o; g.fillRect(0, h * .64, w, h);
-    for (let i = 0; i < 60; i++) { const y = h * (.65 + i * .0058), a = 170 * (1 - i / 75); g.fillStyle = `rgba(255,216,140,${.5 - i * .007})`; g.fillRect(w * .66 - a + Math.sin(i * 2.1) * 26, y, a * 2, 2.4); }
-    g.fillStyle = '#1d0a0d'; g.beginPath(); g.moveTo(0, h); g.lineTo(0, h * .5); g.bezierCurveTo(w * .12, h * .46, w * .2, h * .55, w * .31, h * .56); g.lineTo(w * .36, h * .6); g.lineTo(w * .33, h * .74); g.lineTo(w * .4, h); g.fill();
-    g.fillStyle = '#ffeecb'; g.textBaseline = 'alphabetic'; type(g, 150, 800, 'condensed'); g.fillText('हनुमान', 60, 180);
-    type(g, 46, 700, 'semi-condensed'); g.fillText('The leap, part one', 64, 246);
-  });
-}
 const SKILLS = [['FRONTEND', 'React', 'Next.js', 'JavaScript', 'Tailwind CSS'], ['3D', 'Three.js', 'GSAP', 'ScrollTrigger', 'Lenis'], ['BACKEND', 'Node.js', 'Express', 'MongoDB', 'JWT'], ['AI', 'OpenAI API', 'Google Flow', 'Gemini', 'Prompting']];
 function crateFace([head, ...rows], i) {
   return canvasTex(640, 640, (g, w, h) => {
@@ -115,6 +104,7 @@ export async function createScene(canvas, anchors, onProgress) {
   let done = 0; const total = coaches.length + 1;
   const tick = () => onProgress(++done / total);
   await Promise.all([document.fonts.load(`800 60px Anek`, 'A'), document.fonts.load(`800 60px Anek`, 'पि')]).catch(() => {}); tick();
+  const film = loader.load('img/film.jpg'); film.colorSpace = THREE.SRGBColorSpace; film.anisotropy = 8;
   const screens = await Promise.all(coaches.map(async (a) => {
     let t; if (a.el.dataset.img) { t = await loader.loadAsync(a.el.dataset.img); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; } else t = pharmacyCard();
     tick(); return t;
@@ -227,7 +217,19 @@ export async function createScene(canvas, anchors, onProgress) {
   }
   coaches.forEach((a, i) => { a.x = i * GAP; a.screen = coach(i, a.el.dataset.name, screens[i]); });
   let n = coaches.length;
-  const cinema = anchors.find((a) => a.kind === 'cinema'); cinema.x = n * GAP; cinema.screen = coach(n, 'CINEMA', filmCard(), '#123c44'); n++;
+  const cinema = anchors.find((a) => a.kind === 'cinema'); cinema.x = n * GAP; cinema.screen = coach(n, 'CINEMA', film, '#123c44'); n++;
+  // The film plays in the cinema window. It loads only when the visitor is near that coach, and pauses when they leave.
+  const reel = { at: anchors.indexOf(cinema), el: null, off: matchMedia('(prefers-reduced-motion: reduce)').matches || !!navigator.connection?.saveData };
+  function playReel(f) {
+    const near = Math.abs(f - reel.at); if (reel.off) return;
+    if (!reel.el) {
+      if (near > 2) return;
+      const v = reel.el = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.preload = 'auto'; v.src = 'video/hanuman-loop.mp4';
+      v.addEventListener('playing', () => { const t = new THREE.VideoTexture(v); t.colorSpace = THREE.SRGBColorSpace; cinema.screen.material.map = t; cinema.screen.material.needsUpdate = true; }, { once: true });
+      v.addEventListener('error', () => { reel.off = true; }, { once: true });
+    }
+    if (near < 1.1) { if (reel.el.paused) reel.el.play().catch(() => {}); } else if (!reel.el.paused) reel.el.pause();
+  }
 
   // open wagon with the skills crate
   const wagon = new THREE.Group(); wagon.position.x = n * GAP; train.add(wagon);
@@ -304,7 +306,7 @@ export async function createScene(canvas, anchors, onProgress) {
     const dt = Math.min(.05, (now - prev) / 1000 || 0); const raw = now - prev; prev = now;
     const y = scrollY; let i = 0; while (i < anchors.length - 2 && y > anchors[i + 1].y) i++;
     const a = anchors[i], b = anchors[i + 1], hold = .24, k = clamp((y - a.y) / Math.max(1, b.y - a.y)), e = smooth(clamp((k - hold * .8) / (1 - hold * 1.6)));
-    const f = i + e;
+    const f = i + e; playReel(f);
     cur.p.lerpVectors(a.pose.p, b.pose.p, e); cur.l.lerpVectors(a.pose.l, b.pose.l, e); cur.sx = lerp(a.pose.sx, b.pose.sx, e); cur.sy = lerp(a.pose.sy, b.pose.sy, e);
     if (i === 0) { const s = Math.sin(e * Math.PI); cur.p.z += s * 14; cur.p.y += s * 3; }                         // swing wide past the train
 

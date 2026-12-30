@@ -53,9 +53,10 @@ dl{margin:0;display:grid;gap:2px}dt{font-weight:800;font-size:24px;line-height:1
 #contact .panel{width:min(46vw,640px)}
 #contact .panel::before{-webkit-mask:none;mask:none;bottom:0;background:linear-gradient(90deg,rgba(255,236,205,.84),rgba(255,232,200,.52) 50%,transparent)}
 #contact h2{font-size:clamp(46px,7vw,112px);font-stretch:75%;line-height:.86}
-.mail a{font-weight:700;font-size:clamp(21px,2.3vw,32px);text-underline-offset:6px;text-decoration-thickness:2px;overflow-wrap:anywhere}
+.mail{display:grid;gap:8px;justify-items:start}.mail a{font-weight:700;font-size:clamp(21px,2.3vw,32px);text-underline-offset:6px;text-decoration-thickness:2px;overflow-wrap:anywhere}
 #contact .btn{background:var(--ink);border-color:var(--ink);color:var(--paper)}#contact .btn.ghost{background:transparent;color:var(--ink)}#contact .btn.ghost:hover{background:rgba(255,255,255,.45)}
 footer{position:absolute;left:var(--gut);bottom:26px;font-size:15px}
+#film{border:0;padding:0;margin:auto;background:none;width:min(94vw,calc(84vh*16/9));max-width:none;max-height:none;overflow:visible}#film::backdrop{background:rgba(2,10,14,.92)}#film video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px}#film .btn{margin-top:14px}
 .dawn header{color:var(--ink)}
 .no3d #contact{background:linear-gradient(#f3b98f,#ffe3b8)}
 

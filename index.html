@@ -36,7 +36,7 @@
   <div class="intro">
     <p class="lead">I build web apps, 3D websites and business software.</p>
     <p>Full stack MERN developer with 5 years of experience, working remotely from Pipariya, a railway town below the Satpura hills in India.</p>
-    <p class="btns"><a class="btn" href="#work">See my projects</a><a class="btn ghost" href="#contact">Contact me</a></p>
+    <p class="btns"><a class="btn" href="#work">See my projects</a><a class="btn ghost" href="#contact">Contact me</a><a class="btn ghost" href="Puran-Dubey-Resume.pdf" download>Download resume</a></p>
   </div>
   <p class="load" id="load" role="status">Loading the train <b id="pct">0%</b></p>
 </section>
@@ -125,8 +125,9 @@
     <h2>The cinema coach</h2>
     <p class="what">AI films with Google Flow and Gemini</p>
     <p>I write the prompts, direct the shots and cut the film: product ads that look filmed, CGI ads and devotional stories.</p>
-    <p>Now showing: Jamwant reminds Hanuman of the powers he forgot, just before the leap across the ocean. This is part one of a series.</p>
-    <a class="btn" href="https://www.linkedin.com/in/puran-dubey/" target="_blank" rel="noopener">Watch it on LinkedIn</a>
+    <p>Now showing: the army reaches the ocean, and Jamwant steps up to remind Hanuman of the powers he forgot. This is part one of a series.</p>
+    <img src="img/film.jpg" width="1200" height="675" alt="Jamwant in gold robes on a cliff above the army on the beach" loading="lazy">
+    <button class="btn" id="play" type="button">Watch the film, 37 seconds</button>
   </div>
 </section>
 
@@ -170,12 +171,17 @@
   <div class="panel">
     <h2>Next stop, your project</h2>
     <p class="lead">I am free to start now, for remote work anywhere.</p>
-    <p class="mail"><a href="mailto:dubeypuran2002@gmail.com">dubeypuran2002@gmail.com</a></p>
-    <p class="btns"><button class="btn" id="copy" type="button">Copy email</button><a class="btn ghost" href="https://www.linkedin.com/in/puran-dubey/" target="_blank" rel="noopener">LinkedIn</a><a class="btn ghost" href="https://github.com/purandubey1011" target="_blank" rel="noopener">GitHub</a></p>
+    <p class="mail"><a href="mailto:dubeypuran2002@gmail.com">dubeypuran2002@gmail.com</a><a href="tel:+917617260610">+91 76172 60610</a></p>
+    <p class="btns"><a class="btn" href="https://wa.me/917617260610?text=Hi%20Puran%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">WhatsApp me</a><a class="btn ghost" href="Puran-Dubey-Resume.pdf" download>Download resume</a><button class="btn ghost" id="copy" type="button">Copy email</button><a class="btn ghost" href="https://www.linkedin.com/in/puran-dubey/" target="_blank" rel="noopener">LinkedIn</a><a class="btn ghost" href="https://github.com/purandubey1011" target="_blank" rel="noopener">GitHub</a></p>
   </div>
   <footer>Designed and built by Puran Dubey with Three.js, GSAP and Lenis.</footer>
 </section>
 </main>
+
+<dialog id="film" aria-label="Hanuman, part one" data-lenis-prevent>
+  <video controls playsinline preload="none" poster="img/film.jpg" src="video/hanuman-part-one.mp4"></video>
+  <button class="btn" type="button">Close</button>
+</dialog>
 
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
 <script src="vendor/gsap.min.js"></script>

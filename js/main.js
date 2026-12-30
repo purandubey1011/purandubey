@@ -29,12 +29,19 @@ document.getElementById('copy').addEventListener('click', async (e) => {
   const b = e.currentTarget; try { await navigator.clipboard.writeText('dubeypuran2002@gmail.com'); b.textContent = 'Email copied'; } catch { b.textContent = 'Select the address above'; } setTimeout(() => { b.textContent = 'Copy email'; }, 2400);
 });
 
+// The film opens in its own player with sound; the page and the 3D scene wait behind it
+const film = document.getElementById('film'), reel = film.querySelector('video');
+document.getElementById('play').addEventListener('click', () => { film.showModal(); lenis?.stop(); reel.currentTime = 0; reel.play().catch(() => {}); });
+film.querySelector('button').addEventListener('click', () => film.close());
+film.addEventListener('click', (e) => { if (e.target === film) film.close(); });
+film.addEventListener('close', () => { reel.pause(); lenis?.start(); });
+
 const anchors = [...document.querySelectorAll('[data-pose]')].map((el) => ({ el, kind: el.dataset.pose })), pct = document.getElementById('pct');
 try {
   const s = await createScene(document.getElementById('scene'), anchors, (p) => { pct.textContent = Math.round(p * 100) + '%'; });
   root.classList.add('on'); s.layout(); ScrollTrigger.refresh();
   ScrollTrigger.create({ trigger: '#skills', start: 'top 40%', end: 'bottom 70%', onUpdate: (t) => { s.skills.turn = t.progress; } });
-  gsap.ticker.add((t) => s.frame(t * 1000));
+  gsap.ticker.add((t) => { if (!film.open) s.frame(t * 1000); });
   let w = innerWidth, to; addEventListener('resize', () => { clearTimeout(to); to = setTimeout(() => { s.layout(); if (w !== innerWidth) { w = innerWidth; ScrollTrigger.refresh(); } }, 120); });
   new ResizeObserver(() => s.layout()).observe(document.querySelector('main'));
 } catch (err) { console.error(err); root.classList.add('no3d'); }
