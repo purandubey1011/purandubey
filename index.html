@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puran Dubey, Full Stack MERN Developer</title>
+<meta name="description" content="Puran Dubey is a full stack MERN developer with 5 years of experience. He builds web apps, 3D websites and business software, and works remotely from Pipariya, India.">
+<link rel="canonical" href="https://purandubey.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://purandubey.netlify.app/">
+<meta property="og:title" content="Puran Dubey, Full Stack MERN Developer">
+<meta property="og:description" content="Web apps, 3D websites and business software. Take a night train through my projects.">
+<meta property="og:image" content="https://purandubey.netlify.app/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04141b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f6c50e'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='900' font-size='20' text-anchor='middle' fill='%23111'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header>
+  <a class="brand" href="#top">Puran Dubey</a>
+  <nav aria-label="Main">
+    <a href="#work">Projects</a><a href="#films">AI films</a><a href="#skills">Skills</a><a href="#route">Experience</a><a class="cta" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section id="top" class="hero" data-pose="hero">
+  <h1 aria-label="Puran Dubey"><span>Puran</span> <span>Dubey</span></h1>
+  <div class="intro">
+    <p class="lead">I build web apps, 3D websites and business software.</p>
+    <p>Full stack MERN developer with 5 years of experience, working remotely from Pipariya, a railway town below the Satpura hills in India.</p>
+    <p class="btns"><a class="btn" href="#work">See my projects</a><a class="btn ghost" href="#contact">Contact me</a></p>
+  </div>
+  <p class="load" id="load" role="status">Loading the train <b id="pct">0%</b></p>
+</section>
+
+<section class="about" data-pose="about">
+  <div class="panel">
+    <h2>Every coach is a project I built</h2>
+    <p>Scroll to walk along the train. Look through each window, then open the live site.</p>
+  </div>
+</section>
+
+<div id="work">
+<article data-pose="coach" data-img="img/tripbuzz.jpg" data-name="TRIPBUZZ">
+  <div class="panel">
+    <h2>TripBuzz</h2>
+    <p class="what">My own travel brand for Pachmarhi tours</p>
+    <img src="img/tripbuzz.jpg" width="1200" height="675" alt="TripBuzz home page with a 3D travel bag" loading="lazy">
+    <p>A backpack opens as you scroll and takes you into a 3D tour of the hills. Every package page shows a starting price, and enquiries go straight to WhatsApp.</p>
+    <ul><li>3D scroll</li><li>WhatsApp enquiries</li><li>Search-friendly pages</li></ul>
+    <a class="btn" href="https://tripbuzz.live" target="_blank" rel="noopener">Open tripbuzz.live</a>
+  </div>
+</article>
+<article data-pose="coach" data-img="img/siliguri.jpg" data-name="SILIGURI PROPERTIES">
+  <div class="panel">
+    <h2>Siliguri Properties</h2>
+    <p class="what">Property portal, built at Falverra</p>
+    <img src="img/siliguri.jpg" width="1200" height="675" alt="Siliguri Properties home page with property search" loading="lazy">
+    <p>People buy, sell and rent homes, plots and shops here. Visitors filter by type, price, size and area, and owners list their own property.</p>
+    <ul><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Google login</li><li>Image uploads</li></ul>
+    <a class="btn" href="https://siliguriproperties.com" target="_blank" rel="noopener">Open siliguriproperties.com</a>
+  </div>
+</article>
+<article data-pose="coach" data-img="img/namaste.jpg" data-name="AMAZING NAMASTE">
+  <div class="panel">
+    <h2>Amazing Namaste Foundation</h2>
+    <p class="what">Foundation website, built at Falverra</p>
+    <img src="img/namaste.jpg" width="1200" height="675" alt="Amazing Namaste Foundation home page" loading="lazy">
+    <p>The letters of NAMASTE become a tour of the eight states of Northeast India, with the foundation's programmes, stories, gallery and awards.</p>
+    <ul><li>React</li><li>GSAP</li><li>Tailwind CSS</li><li>Lenis</li></ul>
+    <a class="btn" href="https://amazingnamastefoundation.com" target="_blank" rel="noopener">Open the foundation site</a>
+  </div>
+</article>
+<article data-pose="coach" data-img="img/ssdesign.jpg" data-name="SS DESIGN STUDIO">
+  <div class="panel">
+    <h2>SS Design Studio</h2>
+    <p class="what">Architecture and interior studio, built at Falverra</p>
+    <img src="img/ssdesign.jpg" width="1200" height="675" alt="SS Design Studio home page with a living room" loading="lazy">
+    <p>A quiet, image-led portfolio. Point at the drawing of a room and the finished space appears.</p>
+    <ul><li>React</li><li>GSAP</li><li>Framer Motion</li></ul>
+    <a class="btn" href="https://ssdesignstudio.co.in" target="_blank" rel="noopener">Open ssdesignstudio.co.in</a>
+  </div>
+</article>
+<article data-pose="coach" data-img="img/jagocoach.jpg" data-name="JAGOCOACH">
+  <div class="panel">
+    <h2>JaGoCoach</h2>
+    <p class="what">Life coaching platform, built at Falverra</p>
+    <img src="img/jagocoach.jpg" width="1200" height="675" alt="JaGoCoach home page at sunrise" loading="lazy">
+    <p>Visitors read about the programmes, take a self-assessment and book a call from a calendar that hides the slots already taken.</p>
+    <ul><li>Node.js</li><li>MongoDB</li><li>Stripe</li><li>Call booking</li></ul>
+    <a class="btn" href="https://jagocoach.com" target="_blank" rel="noopener">Open jagocoach.com</a>
+  </div>
+</article>
+<article data-pose="coach" data-card="pharmacy" data-name="PHARMACY SOFTWARE">
+  <div class="panel">
+    <h2>Pharmacy software</h2>
+    <p class="what">Daily operations for a medicine shop, in progress</p>
+    <p>One system for the counter and the accounts: bills and printed receipts, medicine stock, customer credit, supplier dues, and profit and loss by day, week and month.</p>
+    <ul><li>Billing</li><li>Stock</li><li>Credit</li><li>Reports</li></ul>
+    <p class="note">The code is private. I can show it to you on a call.</p>
+  </div>
+</article>
+<article data-pose="coach" data-img="img/molten.jpg" data-name="MOLTEN MOUTH">
+  <div class="panel">
+    <h2>Molten Mouth</h2>
+    <p class="what">Concept store for a made-up sauce brand</p>
+    <img src="img/molten.jpg" width="1200" height="675" alt="Molten Mouth home page with a sauce bottle" loading="lazy">
+    <p>A 3D bottle with a shader label follows your pointer. Behind it is a working shop with filters, bundles and a cart.</p>
+    <ul><li>Three.js</li><li>GLSL</li><li>GSAP</li><li>Vite</li></ul>
+    <p class="btns"><a class="btn" href="https://buckssauce-one.vercel.app" target="_blank" rel="noopener">Open the demo</a><a class="btn ghost" href="https://github.com/purandubey1011/buckssauce" target="_blank" rel="noopener">Read the code</a></p>
+  </div>
+</article>
+</div>
+
+<section id="films" data-pose="cinema">
+  <div class="panel">
+    <h2>The cinema coach</h2>
+    <p class="what">AI films with Google Flow and Gemini</p>
+    <p>I write the prompts, direct the shots and cut the film: product ads that look filmed, CGI ads and devotional stories.</p>
+    <p>Now showing: Jamwant reminds Hanuman of the powers he forgot, just before the leap across the ocean. This is part one of a series.</p>
+    <a class="btn" href="https://www.linkedin.com/in/puran-dubey/" target="_blank" rel="noopener">Watch it on LinkedIn</a>
+  </div>
+</section>
+
+<section id="skills" data-pose="crate">
+  <div class="panel">
+    <h2>What I carry</h2>
+    <dl>
+      <dt>Frontend</dt><dd>React, Next.js, JavaScript, HTML, CSS, Tailwind CSS</dd>
+      <dt>Motion and 3D</dt><dd>Three.js, GSAP, ScrollTrigger, Lenis</dd>
+      <dt>Backend</dt><dd>Node.js, Express, MongoDB, Mongoose, JWT, Passport.js</dd>
+      <dt>AI and services</dt><dd>OpenAI API, prompt engineering, Google Flow, Gemini, Razorpay, Contentful</dd>
+    </dl>
+  </div>
+</section>
+
+<div id="route">
+<section data-pose="board" data-board="SHERYIANS">
+  <div class="panel">
+    <h2>Sheryians Coding School</h2>
+    <p class="what">First stop: mentor and management</p>
+    <p>I helped more than 2,000 students in one year with their MERN, GSAP and ScrollTrigger questions, and handled management work alongside.</p>
+  </div>
+</section>
+<section data-pose="board" data-board="SKYLIMITS">
+  <div class="panel">
+    <h2>Cross The Skylimits</h2>
+    <p class="what">Second stop: MERN stack developer</p>
+    <p>I built the company's main website and its whole Node.js backend, including student accounts, AI study roadmaps and payments.</p>
+  </div>
+</section>
+<section data-pose="board" data-board="FALVERRA">
+  <div class="panel">
+    <h2>Falverra</h2>
+    <p class="what">Third stop: MERN stack developer, until September 2026</p>
+    <p>I built client websites, 3D pages, CRMs and admin panels with React, Next.js, Node.js, MongoDB, Contentful, GSAP and Three.js.</p>
+  </div>
+</section>
+</div>
+
+<section id="contact" data-pose="end">
+  <div class="panel">
+    <h2>Next stop, your project</h2>
+    <p class="lead">I am free to start now, for remote work anywhere.</p>
+    <p class="mail"><a href="mailto:dubeypuran2002@gmail.com">dubeypuran2002@gmail.com</a></p>
+    <p class="btns"><button class="btn" id="copy" type="button">Copy email</button><a class="btn ghost" href="https://www.linkedin.com/in/puran-dubey/" target="_blank" rel="noopener">LinkedIn</a><a class="btn ghost" href="https://github.com/purandubey1011" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+  <footer>Designed and built by Puran Dubey with Three.js, GSAP and Lenis.</footer>
+</section>
+</main>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
